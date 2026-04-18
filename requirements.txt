@@ -1,0 +1,31 @@
+# ColPali Multi-Modal RAG – DSAI 413 Assignment 1
+# Python 3.10+
+
+# ── ColPali core ───────────────────────────────────────────────────────────────
+colpali-engine>=0.3.10          # ColQwen2, ColSmol models + processors
+transformers>=4.45.0
+accelerate>=0.27.0
+
+# ── Deep learning ──────────────────────────────────────────────────────────────
+torch>=2.2.0
+numpy>=1.26.0
+
+# ── Vector index (FAISS) ───────────────────────────────────────────────────────
+faiss-cpu>=1.8.0                # CPU-only FAISS; swap for faiss-gpu on CUDA machines
+
+# ── PDF processing ─────────────────────────────────────────────────────────────
+PyMuPDF>=1.24.0                 # Fast PDF → image (fitz); figure detection
+pdfplumber>=0.11.0              # Text + table extraction (structural chunking)
+pdf2image>=1.17.0               # Fallback renderer (needs poppler installed)
+Pillow>=10.0.0
+
+# ── Answer generation ──────────────────────────────────────────────────────────
+openai>=1.30.0                  # GPT-4o-mini via API (set OPENAI_API_KEY in .env)
+qwen-vl-utils>=0.0.8            # Local Qwen2-VL path (optional, needs GPU)
+
+# ── UI & utilities ─────────────────────────────────────────────────────────────
+streamlit>=1.34.0
+pandas>=2.0.0                   # Eval results table in Streamlit
+requests>=2.31.0
+tqdm>=4.66.0
+python-dotenv>=1.0.0            # Load OPENAI_API_KEY from .env
